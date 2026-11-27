@@ -214,4 +214,61 @@ void Simulation::handleProcessComplete(Event event) {
     // Dispatch the next process
     dispatch();
 }
-git add src/simulation.cpp
+//Print the simulation results
+// Calculate and display simulation results
+void Simulation::printResults() {
+    if (processes.empty()) {
+        cout << "No processes available." << endl;
+        return;
+    }
+
+    double totalTurnaround = 0;
+    double totalWaiting = 0;
+
+    // Calculate total turnaround and waiting times
+    for (const Process& p : processes) {
+        totalTurnaround += p.turnaroundTime;
+        totalWaiting += p.waitingTime;
+    }
+
+    // Calculate average performance metrics
+    double avgTurnaround = totalTurnaround / processes.size();
+    double avgWaiting = totalWaiting / processes.size();
+
+    double avgQueueLength = 0;
+
+    if (clock > 0) {
+        avgQueueLength = static_cast<double>(queueArea) / clock;
+    }
+
+    // Display simulation results
+    cout << fixed << setprecision(3);
+
+    cout << "\n===== Round Robin Simulation Results =====" << endl;
+
+    cout << "Number of processes: "
+         << processes.size() << endl;
+
+    cout << "Time quantum: "
+         << quantum << " ms" << endl;
+
+    cout << "Context switch time: "
+         << contextSwitch << " ms" << endl;
+
+    cout << "Total simulation length: "
+         << clock / 1000.0 << " seconds" << endl;
+
+    cout << "Average turnaround time: "
+         << avgTurnaround / 1000.0 << " seconds" << endl;
+
+    cout << "Average waiting time: "
+         << avgWaiting / 1000.0 << " seconds" << endl;
+
+    cout << "Average ready queue length: "
+         << avgQueueLength << endl;
+
+    cout << "Maximum ready queue length: "
+         << maxQueueLength << endl;
+
+    cout << "==========================================" << endl;
+}
