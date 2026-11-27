@@ -143,3 +143,75 @@ void Simulation::dispatch() {
     scheduleEvent(event);
 }
 
+//Implement Round Robin event handlers
+// Start executing the selected process
+void Simulation::handleDispatchComplete(Event event) {
+    Process& p = processes[event.processId];
+
+    // Record the first execution time
+    if (p.startTime == -1) {
+        p.startTime = clock;
+    }
+
+    // Determine how long the process can execute
+    long long executionTime = min(quantum, p.remainingTime);
+
+    Event nextEvent;
+    nextEvent.time = clock + executionTime;
+    nextEvent.processId = p.id;
+
+    if (p.remainingTime <= quantum) {
+        nextEvent.type = EventType::PROCESS_COMPLETE;
+    } else {
+        nextEvent.type = EventType::TIME_SLICE_END;
+    }
+
+    scheduleEvent(nextEvent);
+}
+
+// Handle an expired time quantum
+void Simulation::handleTimeSliceEnd(Event event) {
+    Process& p = processes[event.processId];
+
+    // Reduce the remaining CPU time
+    p.remainingTime -= quantum;
+
+    // Return the unfinished process to the ready queue
+    readyQueue.push(p.id);
+
+    // Update maximum ready queue length
+    maxQueueLength = max(
+        maxQueueLength,
+        static_cast<int>(readyQueue.size())
+    );
+
+    // Release the CPU
+    runningProcess = -1;
+
+    // Dispatch the next process
+    dispatch();
+}
+
+// Handle a completed process
+void Simulation::handleProcessComplete(Event event) {
+    Process& p = processes[event.processId];
+
+    p.remainingTime = 0;
+    p.completionTime = clock;
+
+    // Calculate turnaround time
+    p.turnaroundTime = p.completionTime - p.arrivalTime;
+
+    // Calculate total waiting time
+    p.waitingTime = p.turnaroundTime - p.burstTime;
+
+    // Update the number of completed processes
+    completedProcesses++;
+
+    // Release the CPU
+    runningProcess = -1;
+
+    // Dispatch the next process
+    dispatch();
+}
+git add src/simulation.cpp
