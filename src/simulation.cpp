@@ -9,10 +9,12 @@
 using namespace std;
 
 // Initialize simulation variables
-Simulation::Simulation(long long q, long long cs) {
+// Initialize simulation variables
+Simulation::Simulation(long long q, long long cs, bool fcfs) {
     clock = 0;
     quantum = q;
     contextSwitch = cs;
+    isFCFS = fcfs;
 
     runningProcess = -1;
     completedProcesses = 0;
@@ -153,14 +155,21 @@ void Simulation::handleDispatchComplete(Event event) {
         p.startTime = clock;
     }
 
-    // Determine how long the process can execute
-    long long executionTime = min(quantum, p.remainingTime);
+    long long executionTime;
+
+    // Select execution time based on scheduling algorithm
+    if (isFCFS) {
+        executionTime = p.remainingTime;
+    } else {
+        executionTime = min(quantum, p.remainingTime);
+    }
 
     Event nextEvent;
     nextEvent.time = clock + executionTime;
     nextEvent.processId = p.id;
 
-    if (p.remainingTime <= quantum) {
+    // Determine the next event
+    if (isFCFS || p.remainingTime <= quantum) {
         nextEvent.type = EventType::PROCESS_COMPLETE;
     } else {
         nextEvent.type = EventType::TIME_SLICE_END;
@@ -244,13 +253,19 @@ void Simulation::printResults() {
     // Display simulation results
     cout << fixed << setprecision(3);
 
+    if (isFCFS) {
+    cout << "\n===== FCFS Simulation Results =====" << endl;
+} else {
     cout << "\n===== Round Robin Simulation Results =====" << endl;
+};
 
     cout << "Number of processes: "
          << processes.size() << endl;
 
+    if (!isFCFS) {
     cout << "Time quantum: "
          << quantum << " ms" << endl;
+}
 
     cout << "Context switch time: "
          << contextSwitch << " ms" << endl;

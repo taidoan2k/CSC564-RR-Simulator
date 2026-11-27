@@ -30,6 +30,7 @@ private:
     long long clock;
     long long quantum;
     long long contextSwitch;
+    bool isFCFS;
 
     int runningProcess;
     int completedProcesses;
@@ -38,7 +39,7 @@ private:
     long long queueArea;
 
 public:
-    Simulation(long long q, long long cs);
+    Simulation(long long q, long long cs, bool fcfs = false);
 
     bool loadProcesses(const string& filename);
     void run();
