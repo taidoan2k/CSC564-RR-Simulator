@@ -67,3 +67,79 @@ bool Simulation::loadProcesses(const string& filename) {
 
     return !processes.empty();
 }
+
+//Implement the simulation clock
+// Run the event-driven simulation
+void Simulation::run() {
+    while (!eventList.empty()) {
+        Event event = eventList.top();
+        eventList.pop();
+
+        // Calculate accumulated ready queue length
+        queueArea += static_cast<long long>(readyQueue.size())
+                     * (event.time - clock);
+
+        // Advance the simulation clock
+        clock = event.time;
+
+        // Handle the current event
+        switch (event.type) {
+            case EventType::ARRIVAL:
+                handleArrival(event);
+                break;
+
+            case EventType::DISPATCH_COMPLETE:
+                handleDispatchComplete(event);
+                break;
+
+            case EventType::TIME_SLICE_END:
+                handleTimeSliceEnd(event);
+                break;
+
+            case EventType::PROCESS_COMPLETE:
+                handleProcessComplete(event);
+                break;
+        }
+
+        if (completedProcesses == static_cast<int>(processes.size())) {
+    break;
+}
+    }
+}
+
+// Handle a new process arrival
+void Simulation::handleArrival(Event event) {
+    // Add the process to the ready queue
+    readyQueue.push(event.processId);
+
+    // Update the maximum ready queue length
+    maxQueueLength = max(
+        maxQueueLength,
+        static_cast<int>(readyQueue.size())
+    );
+
+    // Dispatch a process if the CPU is idle
+    if (runningProcess == -1) {
+        dispatch();
+    }
+}
+
+// Select the next process from the ready queue
+void Simulation::dispatch() {
+    if (readyQueue.empty() || runningProcess != -1) {
+        return;
+    }
+
+    // Select the first process in the ready queue
+    runningProcess = readyQueue.front();
+    readyQueue.pop();
+
+    // Schedule the end of dispatcher overhead
+    Event event;
+    event.time = clock + contextSwitch;
+    event.type = EventType::DISPATCH_COMPLETE;
+    event.processId = runningProcess;
+
+    scheduleEvent(event);
+}
+
