@@ -57,6 +57,24 @@ void Scheduler::runSJF() {
     }
 }
 
+// Execute non-preemptive Priority Scheduling
+void Scheduler::runPriority() {
+    // Sort tasks from highest to lowest priority
+    stable_sort(tasks.begin(), tasks.end(),
+        [](const Task& a, const Task& b) {
+            return a.priority > b.priority;
+        });
+
+    int clock = 0;
+
+    for (Task& task : tasks) {
+        task.waitingTime = clock;
+
+        clock += task.burstTime;
+
+        task.turnaroundTime = clock;
+    }
+}
 // Display scheduling results
 void Scheduler::printResults(const string& algorithm) {
     if (tasks.empty()) {

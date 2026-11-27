@@ -23,6 +23,7 @@ private:
 public:
     bool loadTasks(const string& filename);
     void runSJF();
+    void runPriority();
     void printResults(const string& algorithm);
 };
 
