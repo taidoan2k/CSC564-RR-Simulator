@@ -44,6 +44,7 @@ public:
     bool loadProcesses(const string& filename);
     void run();
     void printResults();
+    void saveResults(ostream& output);
 
 private:
     void scheduleEvent(Event event);

@@ -287,3 +287,38 @@ void Simulation::printResults() {
 
     cout << "==========================================" << endl;
 }
+// Save simulation results to a CSV file
+void Simulation::saveResults(ostream& output) {
+    if (processes.empty()) {
+        return;
+    }
+
+    double totalTurnaround = 0;
+    double totalWaiting = 0;
+
+    // Calculate total turnaround and waiting times
+    for (const Process& p : processes) {
+        totalTurnaround += p.turnaroundTime;
+        totalWaiting += p.waitingTime;
+    }
+
+    double avgTurnaround = totalTurnaround / processes.size();
+    double avgWaiting = totalWaiting / processes.size();
+
+    // Calculate average ready queue length
+    double avgQueueLength = 0;
+
+    if (clock > 0) {
+        avgQueueLength = static_cast<double>(queueArea) / clock;
+    }
+
+    // Write results in CSV format
+    output << fixed << setprecision(3)
+           << quantum << ","
+           << contextSwitch << ","
+           << clock / 1000.0 << ","
+           << avgTurnaround / 1000.0 << ","
+           << avgWaiting / 1000.0 << ","
+           << avgQueueLength << ","
+           << maxQueueLength << endl;
+}

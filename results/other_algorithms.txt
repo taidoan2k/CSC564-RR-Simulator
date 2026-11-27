@@ -1,0 +1,67 @@
+===== CPU Scheduling Simulator =====
+1. First-Come, First-Served (FCFS)
+2. Round Robin (RR)
+3. Shortest Job First (SJF)
+4. Priority Scheduling
+5. Run All 24 RR Experiments
+Select scheduling algorithm: Loaded 22 processes successfully.
+
+===== FCFS Simulation Results =====
+Number of processes: 22
+Context switch time: 0 ms
+Total simulation length: 795.570 seconds
+Average turnaround time: 61.214 seconds
+Average waiting time: 28.784 seconds
+Average ready queue length: 0.796
+Maximum ready queue length: 2
+==========================================
+===== CPU Scheduling Simulator =====
+1. First-Come, First-Served (FCFS)
+2. Round Robin (RR)
+3. Shortest Job First (SJF)
+4. Priority Scheduling
+5. Run All 24 RR Experiments
+Select scheduling algorithm: Loaded 9 tasks successfully.
+
+===== SJF Simulation Results =====
+Task      Priority    Burst       Waiting     Turnaround     
+T6        1           10          0           10             
+T4        5           15          10          25             
+T1        4           20          25          45             
+T5        5           20          45          65             
+T2        2           25          65          90             
+T3        3           25          90          115            
+T8        10          25          115         140            
+T9        3           25          140         165            
+T7        3           30          165         195            
+
+Number of tasks: 9
+Total simulation length: 195 ms
+Average turnaround time: 94.444 ms
+Average waiting time: 72.778 ms
+==========================================
+===== CPU Scheduling Simulator =====
+1. First-Come, First-Served (FCFS)
+2. Round Robin (RR)
+3. Shortest Job First (SJF)
+4. Priority Scheduling
+5. Run All 24 RR Experiments
+Select scheduling algorithm: Loaded 9 tasks successfully.
+
+===== Priority Simulation Results =====
+Task      Priority    Burst       Waiting     Turnaround     
+T8        10          25          0           25             
+T4        5           15          25          40             
+T5        5           20          40          60             
+T1        4           20          60          80             
+T3        3           25          80          105            
+T7        3           30          105         135            
+T9        3           25          135         160            
+T2        2           25          160         185            
+T6        1           10          185         195            
+
+Number of tasks: 9
+Total simulation length: 195 ms
+Average turnaround time: 109.444 ms
+Average waiting time: 87.778 ms
+==========================================
