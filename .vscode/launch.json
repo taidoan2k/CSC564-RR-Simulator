@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/taidoan/Downloads/Operating System/Final_project/CSC564-RR-Simulator/src",
+      "program": "/Users/taidoan/Downloads/Operating System/Final_project/CSC564-RR-Simulator/src/build/Debug/outDebug"
+    }
+  ]
+}
